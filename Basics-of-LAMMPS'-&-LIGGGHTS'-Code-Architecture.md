@@ -37,8 +37,7 @@ In case `METHOD_NAME = CLASS_NAME` then that method is the constructor!  If `MET
 
 At the top of .h files are compiler directives e.g.:
 
-`
-#ifndef LMP_LAMMPS_H
+`#ifndef LMP_LAMMPS_H
 #define LMP_LAMMPS_H
 `
 

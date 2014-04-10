@@ -1,5 +1,5 @@
 # Notice
-This text if based on https://sites.google.com/site/scienceuprising/code-packages/lammps
+This text if based on [this page](https://sites.google.com/site/scienceuprising/code-packages/lammps/a-dissection-of-lammps-classes)
 
 # Introduction
 

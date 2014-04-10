@@ -66,3 +66,50 @@ Note the 'virtual' keyword and that it ends '=0', these are hallmarks of a virtu
 ##MPI (e.g., OpenMPI)
 It is important to understand the principle behind the message passing interface (MPI), because all the LIGGGHTS code is fully parallel. 
 This is a short [tutorial on MPI](http://lam.fries.net/tutorials/one-step/ezstart.php).
+
+If your main() is defined as follows:  
+
+`int main (int argc, char **argv)`
+
+`argc` is an integer containing the number of command line arguments and `**argv` is an array containing the arguments.
+
+If you forget everything about MPI's remember this:
+"Everything between MPI_init() and MPI_Finalize() are performed on separate processor, where the 'mpirun -np X' wrapper determined the number of processors."
+
+Incredibly, LAMMPS' 'main.cpp' is the shortest sources file I've seen being a mere 40 lines long and it contains the MPI_Init() and MPI_Finalize() calls, below is a slimmed-down version of main.cpp:
+
+        
+`#include "mpi.h"
+
+int main(int argc, char **argv)
+{
+     MPI_Init(&argc,&argv);
+
+     LAMMPS *lammps = new LAMMPS(argc,argv,MPI_COMM_WORLD);
+     lammps->input->file();
+     delete lammps;
+
+     MPI_Finalize();
+}`
+
+So we clearly see that all functional code is in fact sandwiched between `'MPI_Init(&argc,&argv)'` and `'MPI_Finalize()'`.  This means the instance of the LAMMPS' class above is performed on all processors.  `'MPI_COMM_WORLD'` is of type `'MPI_Comm'` as can be seen in the constructor of the LAMMPS class (in lammps.cpp):
+        
+`
+LAMMPS::LAMMPS(int narg, char **arg, MPI_Comm communicator)
+`
+
+The instance of MPI_Comm called `'communicator'` is then passed to an instance of the 'Universe' class called `'universe'` (again in lammps.cpp):
+
+`
+universe = new Universe(this,communicator);
+`
+
+Within the 'Universe' class the pointers 'me' and 'nprocs' are given the values corresponding to the current processor's rank and the total number of processors respectively (in universe.cpp):
+
+`
+uworld = communicator;
+MPI_Comm_rank(uworld,&me);
+MPI_Comm_size(uworld,&nprocs);
+`
+
+MPI code is scattered all over LAMMPS and I endeavour to explain certain nuggets within the context of the following sections.  For example, MPI_Allreduce() is described in the section 'The Compute Class'.  Other important MPI commands are:  MPI_Bcast(), MPI_Scatter(), MPI_Gather().  It is also helpful to understand MPI_Datatype.  There really isn't much to coding with MPI as long as you remember it is just away to pass information between the processors.

@@ -63,6 +63,9 @@ LIGGGHTS uses the concept of 'virtual' functions in the base classes to ensure t
 
 Note the 'virtual' keyword and that it ends '=0', these are hallmarks of a virtual function.  Now, the '=0' should not be taken for it's literal meaning - a function ('compute' in this case) cannot be set 'equal zero' (a variable, can, however), this is C++'s way of defining a virtual function.  Any child class of the base class 'Pair' MUST implement a compute() method - the compiler will complain if this isn't done and for good reason - it is probable that elsewhere in the code a Pair child class instance will have it's compute() method called, and if it isn't implemented then the code won't compile anyway.  It makes intuitive sense that every child class of 'Pair' should have a compute() method.  Please note, virtual methods are defined in the .h file - the corresponding .cpp file will contain nothing regarding the virtual function.
 
+##Pointers
+LIGGGHTS works a lot with points. Be sure you understand this concept, [here is a funny video about pointers](https://www.youtube.com/watch?v=f-pJlnpkLp0) 
+
 ##MPI (e.g., OpenMPI)
 It is important to understand the principle behind the message passing interface (MPI), because all the LIGGGHTS code is fully parallel. 
 This is a short [tutorial on MPI](http://lam.fries.net/tutorials/one-step/ezstart.php).

@@ -33,3 +33,34 @@ In case `METHOD_NAME = CLASS_NAME` then that method is the constructor!  If `MET
     IMPLEMENTATION_CODE_HERE...
 };
 `
+
+
+At the top of .h files are compiler directives e.g.:
+
+`
+#ifndef LMP_LAMMPS_H
+#define LMP_LAMMPS_H
+`
+
+followed at the end of the file by:
+
+`#endif`
+
+All these do is prevent the users from #including the same header files more than once.  All the classes labelled red in figure 1 of here inherits from the 'Pointers' parent class.  For example, in Pair.h:
+
+`class Pair : protected Pointers {
+   \\CODE_HERE
+}`
+
+##Inheritance, bases classes and virtual functions/methods
+The syntax is as follows for declaring a new class 'CHILD' that inherits from 'PARENT':
+
+`class CHILD : PARENT {
+    \\Public and Private Methods and Members in here.
+};`
+
+LIGGGHTS uses the concept of 'virtual' functions in the base classes to ensure the user implements these methods.  The best way to understand this is with an example.  Consider the Base class 'Pair', the associated source files are 'pair.h' and 'pair.cpp'.  Inside 'pair.h' within the class prototype is the declaration at about line 90:
+
+`virtual void compute(int, int) = 0;`
+
+Note the 'virtual' keyword and that it ends '=0', these are hallmarks of a virtual function.  Now, the '=0' should not be taken for it's literal meaning - a function ('compute' in this case) cannot be set 'equal zero' (a variable, can, however), this is C++'s way of defining a virtual function.  Any child class of the base class 'Pair' MUST implement a compute() method - the compiler will complain if this isn't done and for good reason - it is probable that elsewhere in the code a Pair child class instance will have it's compute() method called, and if it isn't implemented then the code won't compile anyway.  It makes intuitive sense that every child class of 'Pair' should have a compute() method.  Please note, virtual methods are defined in the .h file - the corresponding .cpp file will contain nothing regarding the virtual function.

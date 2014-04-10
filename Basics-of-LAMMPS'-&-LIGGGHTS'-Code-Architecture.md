@@ -21,4 +21,5 @@ contains some differences, but this guide still stands.
 LAMMPS respects the normal C++ coding etiquette.  The .h files are header files which contain the 'prototype' of the class but contains no code regarding the implementations of methods of that class.  The means a user can get a quick idea of what a class does in the .h file (given that the method names are sufficiently meaningful) and the implementation code is 'encapsulated' from the user.
 
 Look, for example, in lammps.h and lammps.cpp.  The lammps.cpp must '#include "lammps.h"' so it has the prototype of the 'lammps' class available.  Also within the lammps.cpp file contains the implementation of each of the method of the lammps class.  The scoping rules of C++ using the syntax:
+
 `CLASS_NAME::METHOD_NAME(ARG1, ARG2...)`

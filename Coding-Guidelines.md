@@ -1,0 +1,128 @@
+This page is the collection of some recommendations while working on LIGGGHTS code.
+
+## Formatting rules
+* LAMMPS code uses 2 spaces for indentation. Do not use TABs or any other number of spaces. All editiors allow you to edit the default indentation behavior.
+* If you use something other than 2 spaces (e.g. 4 spaces) in a file, use it consistently. Don't switch back an forth inside a single file.
+* We now enforce Unix newlines in our repository
+
+## Declaration of local variables
+* declare variables in the scope where you need them. Do **NOT** use the C-style of declaring all variables at once at the beginning of a function.
+
+* delete variables you no longer need
+* if you declare a variable, also initialize it with a sensible value.
+```c++
+// WRONG
+void a_function() {
+   int a,b,c,d,e,f;
+
+   d = 0;
+
+   for(a = 0; a < 10; a++) {
+      b = a * 2;
+      if(b > 4) {
+         c = b * 5;
+         d += (a + b + c);
+      }
+   }
+}
+
+// RIGHT
+void a_function() {
+   int d = 0;
+
+   for(int a = 0; a < 10; a++) {
+      int b = a * 2;
+      if(b > 4) {
+         int c = b * 5;
+         d += (a + b + c);
+      }
+   }
+}
+```
+* if you compute or define a value that never changes, or store a pointer which never changes, use **const** to give that information to the compiler
+```c++
+// WRONG
+int length = fabs(x*x + y*y + z*z); // computed once, then never changes
+
+// RIGHT
+const int length = fabs(x*x + y*y + z*z);
+```
+
+```c++
+// WRONG
+double * radius = atom->radius; // pointer is stored locally, but never manipulated
+double ** x = atom->x;
+
+// RIGHT
+double * const radius = atom->radius;
+double * const * const x = atom->x;
+
+// HINT: const always binds to the thing to the left. read more complicated types from RIGHT to LEFT.
+// E.g. double * const * const = a constant (const) pointer (*) to a constant (const) pointer (*) of double
+```
+
+There are several reasons why we want to enforce this. For one, you're giving the compiler useful information what you will be doing with the variable. It can then optimize certain code paths. This can decide if a variable is placed in memory or in a register. Second, it reduces the chances of abandoned variables over time and manipulating varables which were never meant to be editable.
+
+## Adding a fix at runtime (or Copy&Paste at its worst)
+
+This is so incredibly bad and wrong, please don't EVER write this again. Ever.
+
+```c++
+// WRONG
+char **fixarg;
+fixarg=new char*[9];
+for (int kk=0;kk<9;kk++) fixarg[kk]=new char[30];
+
+strcpy(fixarg[0],"gamma");
+fixarg[1]="all";
+fixarg[2]="property/atom";
+strcpy(fixarg[3],"gamma");
+fixarg[4]="scalar";
+fixarg[5]="yes";
+fixarg[6]="yes";
+fixarg[7]="yes";
+fixarg[8]="0";
+fix_gamma_ = modify->add_fix_property_atom(9,fixarg,style);
+delete [] fixarg;
+```
+Why is it so bad? Because it allocates memory for strings (char[30]), doesn't use it and does not free at the end. So it's a **memory leak** and just plain wrong. First of all character strings `"like this"` are of type `const char *`, you don't need to allocate memory for them. They are stored during compilation in a memory region in your binary. All you do is store the pointer of that string somewhere, you never copy it if you don't change it.
+```c++
+// RIGHT
+const char *fixarg[9];
+fixarg[0]="gamma";
+fixarg[1]="all";
+fixarg[2]="property/atom";
+fixarg[3]="gamma";
+fixarg[4]="scalar";
+fixarg[5]="yes";
+fixarg[6]="yes";
+fixarg[7]="yes";
+fixarg[8]="0";
+fix_gamma_ = modify->add_fix_property_atom(9,const_cast<char**>(fixarg),style);
+```
+Only if you build your own string during runtime, you have to allocate enough memory for it. You still store a constant adress to it in your fix arguments. That's because if a fix uses your arguments in some other way, it MUST create a copy for itself. You as the caller don't worry about that. You create your arguments, pass them, and clean them up afterwards. If the fix used some of that data it must have a copy anyway.
+```c++
+// RIGHT
+const char * newarg[12];
+newarg[0] = "...";
+newarg[1] = "...";
+newarg[2] = "...";
+newarg[3] = "...";
+newarg[4] = "...";
+newarg[5] = "...";
+newarg[6] = "...";
+newarg[7] = "...";
+
+// create custom string at runtime
+char * newarg8 = new char[30];
+sprintf(newarg8,"%f",some_float);
+newarg[8] = newarg8;
+
+newarg[9] = "...";
+newarg[10] = "...";
+newarg[11] = "...";
+modify->add_fix(12,const_cast<char**>(newarg));
+
+// free custom string
+delete [] newarg8;
+```

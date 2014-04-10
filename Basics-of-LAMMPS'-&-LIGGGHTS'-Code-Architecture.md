@@ -16,6 +16,7 @@ This guide is based on a LAMMPS version as of 27 October 2011 or 2 Feb 2013. Lat
 contains some differences, but this guide still stands. 
 
 # Prerequisite C++ Knowledge
+It is generally recommended to start with some C++ tutorials before digging into LIGGGHTS source code. This [page] (http://www.cplusplus.com/doc/tutorial/) provides a nice set of tutorials and references.
 
 ## Splitting of code into *.h and *.cpp files
 

@@ -2,11 +2,11 @@
 
 ### XCode
 1. Install Xcode from the Mac App Store
-![AppStore](images/AppStore.png)
+![AppStore](install/macosx/images/AppStore.png)
 2. Open Xcode. Once you see the Welcome to Xcode Screen open the Xcode Preferences (Menu: Xcode-> Preferences)
-![Preferences](images/Preferences.png)
+![Preferences](install/macosx/images/Preferences.png)
 3. Go to the Downloads Tab and install the Command Line Tools
-![CLITools](images/PreferencesDialog.png)
+![CLITools](install/macosx/images/PreferencesDialog.png)
 
 ### OpenMPI (Optional)
 Running LIGGGHTS with MPI parallelization requires an installed MPI implementation. This guide describes how to install OpenMPI by source.

@@ -63,9 +63,10 @@ double * const * const x = atom->x;
 
 There are several reasons why we want to enforce this. For one, you're giving the compiler useful information what you will be doing with the variable. It can then optimize certain code paths. This can decide if a variable is placed in memory or in a register. Second, it reduces the chances of abandoned variables over time and manipulating varables which were never meant to be editable.
 
-## Adding a fix at runtime (or Copy&Paste at its worst)
+## Legacy code
+LAMMPS and LIGGGHTS have continously grown over the last years and were manipulated by many different people. As with any code, sins of the past got picked up as "best practice", leading to copy & pasting code without questioning what it does. The following is one example of such a bad code snippet, which unfortunetly has been picked up multiple times.
 
-This is so incredibly bad and wrong, please don't EVER write this again. Ever.
+### Adding a fix at runtime
 
 ```c++
 // WRONG
@@ -85,7 +86,7 @@ fixarg[8]="0";
 fix_gamma_ = modify->add_fix_property_atom(9,fixarg,style);
 delete [] fixarg;
 ```
-Why is it so bad? Because it allocates memory for strings (char[30]), doesn't use it and does not free at the end. So it's a **memory leak** and just plain wrong. First of all character strings `"like this"` are of type `const char *`, you don't need to allocate memory for them. They are stored during compilation in a memory region in your binary. All you do is store the pointer of that string somewhere, you never copy it if you don't change it.
+What's wrong with this code? It allocates memory for strings (`char[30]`), doesn't use it and does not free at the end. So it's a **memory leak** and just plain wrong. Character strings `"like this"` are of type `const char *` and are stored during compilation in a memory region inside the binary. This means it's not necessary to allocate memory for them. All that is needed is to store the pointer of that string somewhere.
 ```c++
 // RIGHT
 const char *fixarg[9];
@@ -100,7 +101,7 @@ fixarg[7]="yes";
 fixarg[8]="0";
 fix_gamma_ = modify->add_fix_property_atom(9,const_cast<char**>(fixarg),style);
 ```
-Only if you build your own string during runtime, you have to allocate enough memory for it. You still store a constant adress to it in your fix arguments. That's because if a fix uses your arguments in some other way, it MUST create a copy for itself. You as the caller don't worry about that. You create your arguments, pass them, and clean them up afterwards. If the fix used some of that data it must have a copy anyway.
+Only if you build your own strings during runtime, you have to allocate enough memory for it. You still store a constant adress to it in your fix arguments. That's because if a fix uses your arguments in some other way, it MUST create a copy for itself. You as the caller don't worry about that. You create your arguments, pass them, and clean them up afterwards. If the fix used some of that data it must have a copy anyway.
 ```c++
 // RIGHT
 const char * newarg[12];

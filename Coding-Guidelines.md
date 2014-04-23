@@ -86,7 +86,7 @@ fixarg[8]="0";
 fix_gamma_ = modify->add_fix_property_atom(9,fixarg,style);
 delete [] fixarg;
 ```
-What's wrong with this code? It allocates memory for strings (`char[30]`), doesn't use it and does not free at the end. So it's a **memory leak** and just plain wrong. Character strings `"like this"` are of type `const char *` and are stored during compilation in a memory region inside the binary. This means it's not necessary to allocate memory for them. All that is needed is to store the pointer of that string somewhere.
+What's wrong with this code? It allocates memory for strings (`char[30]`), doesn't use it and does not free at the end. So it's a **memory leak**. Character strings `"like this"` are of type `const char *` and are stored during compilation in a memory region inside the binary. This means it's not necessary to allocate memory for them. All that is needed is to store the pointer of that string somewhere.
 ```c++
 // RIGHT
 const char *fixarg[9];

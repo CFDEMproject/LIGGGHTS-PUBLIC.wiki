@@ -11,11 +11,37 @@ One of the main benefits of LIGGGHTS and LAMMPS, apart from being open source, i
  * gcc-g++
  * git
 
-### OpenMPI (Optional)
-Running LIGGGHTS with MPI parallelization requires an installed MPI implementation. During installation of cygwin you need to add these extra packages:
+### MPI
+Running LIGGGHTS with MPI parallelization requires an installed MPI implementation. Widely used versions are OpenMPI (www.openmpi.org) and MPICH (www.mpich.org).
+
+#### OpenMPI (Optional)
+**12.6.2014: This cygwin package seems to be currently broken. Compile and use MPICH instead!**
+
+During installation of cygwin you need to add these extra packages:
  * openmpi
  * libopenmpi
  * libopenmpi-devel
+
+### MPICH (optional, compiled from source)
+1. Download the latest stable release tarball from http://www.mpich.org/downloads/ and copy it into your home folder (e.g. /cygdrive/c/cygwin64/home/_USERNAME_/ )
+2. Open a cygwin terminal and untar the source code in your home directory
+
+   ```bash
+   $ tar xvzf mpich-3.1.1.tar.gz
+   ```
+3. Compile MPICH (here it will be installed in /opt/mpich/3.1.1)
+
+   ```bash
+   $ cd mpich-3.1.1
+   $ ./configure --prefix=/opt/mpich/3.1.1 --disable-fortran
+   $ make
+   $ make install
+   ```
+4. Add the following environment variable to your ~/.bashrc
+
+   ```bash
+   export PATH=/opt/mpich/3.1.1/bin:$PATH
+   ```
 
 ## Installing LIGGGHTS by compiling the source code
 1. Open up a Cygwin Terminal

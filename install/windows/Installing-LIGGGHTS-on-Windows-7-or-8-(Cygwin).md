@@ -22,7 +22,7 @@ During installation of cygwin you need to add these extra packages:
  * libopenmpi
  * libopenmpi-devel
 
-### MPICH (optional, compiled from source)
+#### MPICH (optional, compiled from source)
 1. Download the latest stable release tarball from http://www.mpich.org/downloads/ and copy it into your home folder (e.g. /cygdrive/c/cygwin64/home/_USERNAME_/ )
 2. Open a cygwin terminal and untar the source code in your home directory
 

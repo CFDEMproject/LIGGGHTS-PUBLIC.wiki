@@ -135,4 +135,4 @@ delete [] newarg8;
 * Simplify your equations on paper first (e.g., pre-compute constants by hand)
 * Reduce expensive computations (exp, log) to a minimum by computing temporary variables.
 * The rather expensive call to "sqrt()" can often be avoided, especially when you compare values (e.g., distances between particles)
-* for more details search the web (e.g., (this)[http://www.eventhelix.com/realtimemantra/basics/optimizingcandcppcode.htm#.U6dG0a4-o7Y] is a good page)
+* for more details search the web (e.g., [this](http://www.eventhelix.com/realtimemantra/basics/optimizingcandcppcode.htm#.U6dG0a4-o7Y) is a good page)

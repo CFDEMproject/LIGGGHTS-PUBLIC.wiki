@@ -10,9 +10,5 @@ Note these changes are technical details listed for the sake of completeness. Re
  * PairGranBase    => PairGranProxy + LIGGGHTS::PairStyles::Granular
  * FixWallGranBase =>  FixWallGran + LIGGGHTS::Walls::Granular
 
-+ Instantiation of contact models and both pair styles and walls is now implemented using the Factory pattern. We rely on static initialization to register all our contact models. **Note that this has implications if you use LIGGGHTS as a library! Linkers must be made aware of the fact that they must link the entire object file archive (-Wl,--whole-archive). For example, if you are linking a LIGGGHTS library to CFDEM, be sure you have
-
--Wl,--whole-archive -l$(CFDEM_LIGGGHTS_LIB_NAME) -Wl,--no-whole-archiv
-
-in the respective 'options' file of CFDEM's lagrangian libray!
++ Instantiation of contact models and both pair styles and walls is now implemented using the Factory pattern. We rely on static initialization to register all our contact models. **Note that this has implications if you use LIGGGHTS as a library! Linkers must be made aware of the fact that they must link the entire object file archive (-Wl,--whole-archive). For example, if you are linking a LIGGGHTS library to CFDEM, be sure you have '-Wl,--whole-archive -l$(CFDEM_LIGGGHTS_LIB_NAME) -Wl,--no-whole-archiv' in the respective 'options' file of CFDEM's lagrangian libray!
 **

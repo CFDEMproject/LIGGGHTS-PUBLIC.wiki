@@ -136,3 +136,4 @@ delete [] newarg8;
 * Reduce expensive computations (exp, log) to a minimum by computing temporary variables.
 * The rather expensive call to "sqrt()" can often be avoided, especially when you compare values (e.g., distances between particles)
 * for more details search the web (e.g., [this](http://www.eventhelix.com/realtimemantra/basics/optimizingcandcppcode.htm#.U6dG0a4-o7Y) is a good page)
+* Carefully check such that divisions by zero can never occur (e.g., implement and error statement, or add a small number)

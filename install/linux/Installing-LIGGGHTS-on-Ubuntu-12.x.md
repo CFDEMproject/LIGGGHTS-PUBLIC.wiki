@@ -42,7 +42,7 @@ Inside this folder you should find several subdirectories:
 
 2. Build the MPI placeholder library
 
-        $ cd stubs
+        $ cd STUBS
         $ make
         $ cd ..
 

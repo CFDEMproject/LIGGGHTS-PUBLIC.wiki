@@ -129,8 +129,8 @@ delete [] newarg8;
 ```
 
 ## Code Optimization Basics
-* Prefer multiplications of divisions (slow: a/2.0; fast: 0.5*a)
-* Avoid "pow()" (slow: pow(a,3.0); fast: a*a*a)
+* Prefer multiplications of divisions (slow: a/2.0; fast: 0.5\*a)
+* Avoid "pow()" (slow: pow(a,3.0); fast: a\*a\*a)
 * Use the operators '+=','-=','*=', and '/=', instead of the operators '+','-','*', and '/'
 * Simplify your equations on paper first (e.g., pre-compute constants by hand)
 * Reduce expensive computations (exp, log) to a minimum by computing temporary variables.

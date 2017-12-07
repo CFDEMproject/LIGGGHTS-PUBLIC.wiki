@@ -1,51 +1,57 @@
 This page is the collection of some recommendations while working on LIGGGHTS code.
 
 ## Formatting rules
-* LAMMPS code uses 2 spaces for indentation. Do not use TABs or any other number of spaces. All editiors allow you to edit the default indentation behavior.
-* If you use something other than 2 spaces (e.g. 4 spaces) in a file, use it consistently. Don't switch back an forth inside a single file.
+* LIGGGHTS uses 4 spaces for indentation. Do not use TABs or any other number of spaces. All editiors allow you to edit the default indentation behavior.
+* Some legacy files use 2 spaces for indentation as they come from LAMMPS
 * We now enforce Unix newlines in our repository
 
 ## Declaration of local variables
 * declare variables in the scope where you need them. Do **NOT** use the C-style of declaring all variables at once at the beginning of a function.
 
-* delete variables you no longer need
+* delete variables you no longer need (run your code with valgrind on small examples to check for memory leaks)
 * if you declare a variable, also initialize it with a sensible value.
 ```c++
 // WRONG
-void a_function() {
-   int a,b,c,d,e,f;
+void a_function()
+{
+    int a,b,c,d,e,f;
 
-   d = 0;
+    d = 0;
 
-   for(a = 0; a < 10; a++) {
-      b = a * 2;
-      if(b > 4) {
-         c = b * 5;
-         d += (a + b + c);
-      }
-   }
+    for(a = 0; a < 10; a++)
+    {
+        b = a * 2;
+        if(b > 4)
+        {
+            c = b * 5;
+            d += (a + b + c);
+        }
+    }
 }
 
 // RIGHT
-void a_function() {
-   int d = 0;
+void a_function()
+{
+    int d = 0;
 
-   for(int a = 0; a < 10; a++) {
-      int b = a * 2;
-      if(b > 4) {
-         int c = b * 5;
-         d += (a + b + c);
-      }
-   }
+    for(int a = 0; a < 10; a++)
+    {
+        int b = a * 2;
+        if(b > 4)
+        {
+            int c = b * 5;
+            d += (a + b + c);
+        }
+    }
 }
 ```
 * if you compute or define a value that never changes, or store a pointer which never changes, use **const** to give that information to the compiler
 ```c++
 // WRONG
-int length = fabs(x*x + y*y + z*z); // computed once, then never changes
+int length = sqrt(x*x + y*y + z*z); // computed once, then never changes
 
 // RIGHT
-const int length = fabs(x*x + y*y + z*z);
+const int length = sqrt(x*x + y*y + z*z);
 ```
 
 ```c++

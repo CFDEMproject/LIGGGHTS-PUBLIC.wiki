@@ -134,6 +134,8 @@ modify->add_fix(12,const_cast<char**>(newarg));
 delete [] newarg8;
 ```
 
+Fixes that are created within other fixes should be postfixed with a '_', e.g. "fix internal_array_ all property/atom". If the fix contains output data which is accessed by the user through input scripts then no trailing underscore should be used, e.g. the pressure property/atom in fix powder/update.
+
 ## Code Optimization Basics
 * Prefer multiplications of divisions (slow: a/2.0; fast: 0.5\*a)
 * Avoid "pow()" (slow: pow(a,3.0); fast: a\*a\*a)

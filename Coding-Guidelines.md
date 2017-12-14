@@ -145,3 +145,8 @@ Fixes that are created within other fixes should be postfixed with a '_', e.g. "
 * The rather expensive call to "sqrt()" can often be avoided, especially when you compare values (e.g., distances between particles)
 * for more details search the web (e.g., [this](http://www.eventhelix.com/realtimemantra/basics/optimizingcandcppcode.htm#.U6dG0a4-o7Y) is a good page)
 * Carefully check such that divisions by zero can never occur (e.g., implement and error statement, or add a small number)
+
+### Documentation
+
+* The body of the documentation text should not exceed 80 characters in width.
+* Keywords should be highlighted using curly brackets.

@@ -1,5 +1,11 @@
 This page is the collection of some recommendations while working on LIGGGHTS code.
 
+## General remark
+
+We highly recommand to read the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). It provides good and profound recommandations for coding C++. In particluar you should keep the following sections in mind:
+* [Self-contained Headers](https://google.github.io/styleguide/cppguide.html#Self_contained_Headers)
+* [Names and Order of Includes](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)
+
 ## Formatting rules
 * LIGGGHTS uses 4 spaces for indentation. Do not use TABs or any other number of spaces. All editiors allow you to edit the default indentation behavior.
 * Some legacy files use 2 spaces for indentation as they come from LAMMPS
@@ -10,6 +16,7 @@ This page is the collection of some recommendations while working on LIGGGHTS co
 
 * delete variables you no longer need (run your code with valgrind on small examples to check for memory leaks)
 * if you declare a variable, also initialize it with a sensible value.
+
 ```c++
 // WRONG
 void a_function()
@@ -46,6 +53,7 @@ void a_function()
 }
 ```
 * if you compute or define a value that never changes, or store a pointer which never changes, use **const** to give that information to the compiler
+
 ```c++
 // WRONG
 int length = sqrt(x*x + y*y + z*z); // computed once, then never changes

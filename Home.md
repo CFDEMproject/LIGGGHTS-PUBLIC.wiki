@@ -1,9 +1,7 @@
-Welcome to the LIGGGHTS wiki! We will start using this place for collecting developer focused documentation here. It will start out with some basic guides in LIGGGHTS development.
+Welcome to the LIGGGHTS(R) Wiki!
 
-If you are looking for the official installation documentation, it can be found here [LIGGGHTS_Manual](https://www.cfdem.com/media/DEM/docu/Section_start.html).
+We will start using this place for collecting developer focused documentation
+here. It will start out with some basic guides in LIGGGHTS development.
 
-* [**3.0.2 Code Changes**](https://github.com/CFDEMproject/LIGGGHTS-PUBLIC/wiki/Code-Changes)
-
-***
-
-[Current list of pages](https://github.com/CFDEMproject/LIGGGHTS-PUBLIC/wiki/_pages)
+If you are looking for the official LIGGGHTS(R) documentation, it can be found
+on [www.cfdem.com](https://www.cfdem.com/media/DEM/docu/Manual.html)
